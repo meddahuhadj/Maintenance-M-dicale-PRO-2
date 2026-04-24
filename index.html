@@ -1,0 +1,1935 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="Assistant Maintenance Médicale - Expert en gestion et maintenance des équipements biomédicaux">
+  <meta name="theme-color" content="#1e3a5f">
+  <title>Assistant Maintenance Médicale PRO</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-deep: #0c1929;
+      --bg-primary: #1e3a5f;
+      --bg-surface: #2d5a87;
+      --bg-card: rgba(30, 58, 95, 0.4);
+      --border: rgba(96, 165, 250, 0.25);
+      --border-active: rgba(96, 165, 250, 0.5);
+      --accent-primary: #60a5fa;
+      --accent-secondary: #93c5fd;
+      --accent-warm: #f59e0b;
+      --accent-warm-light: #fbbf24;
+      --accent-red: #ef4444;
+      --accent-green: #10b981;
+      --accent-blue: #3b82f6;
+      --accent-purple: #8b5cf6;
+      --text-primary: #f0f9ff;
+      --text-secondary: #bfdbfe;
+      --text-muted: #93c5fd;
+      --text-dim: #60a5fa;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-deep);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1600px; margin: 0 auto; padding: 1rem;
+      min-height: 100vh; display: flex; flex-direction: column;
+    }
+
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 0; margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 1rem;
+    }
+
+    .logo-container { display: flex; align-items: center; gap: 1rem; }
+
+    .med-logo {
+      width: 52px; height: 52px;
+      background: linear-gradient(135deg, #1e3a5f, #60a5fa);
+      border-radius: 14px; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 16px rgba(96, 165, 250, 0.3);
+    }
+    .med-logo svg { width: 28px; height: 28px; color: white; }
+
+    .brand-text h1 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 1.5rem; font-weight: 400;
+    }
+    .brand-text h1 .med { color: var(--accent-primary); }
+    .brand-text h1 .instrument { color: var(--text-primary); font-style: italic; }
+    .brand-text .subtitle {
+      font-family: 'DM Mono', monospace;
+      color: var(--text-dim); font-size: 0.65rem;
+      letter-spacing: 0.06em; text-transform: uppercase;
+    }
+
+    .header-right { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;}
+
+    .status-indicator {
+      display: flex; align-items: center; gap: 0.6rem;
+      background: var(--bg-card); padding: 0.4rem 0.9rem;
+      border-radius: 9999px; border: 1px solid var(--border);
+    }
+    .status-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #374151; transition: all 0.3s;
+    }
+    .status-dot.active {
+      background: var(--accent-primary);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; box-shadow: 0 0 10px rgba(96, 165, 250, 0.6); }
+      50% { opacity: 0.6; }
+    }
+    .status-text {
+      font-family: 'DM Mono', monospace; font-size: 0.6rem;
+      text-transform: uppercase; letter-spacing: 0.1em;
+    }
+
+    .header-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+    .header-action-btn {
+      background: var(--bg-card); border: 1px solid var(--border);
+      color: var(--text-muted); padding: 0.45rem 0.75rem;
+      border-radius: 0.6rem; font-size: 0.72rem; cursor: pointer;
+      transition: all 0.2s; display: flex; align-items: center; gap: 0.35rem;
+      font-family: inherit;
+    }
+    .header-action-btn:hover {
+      background: rgba(96, 165, 250, 0.15);
+      border-color: var(--accent-primary); color: white;
+    }
+    .header-action-btn svg { width: 16px; height: 16px; }
+    .header-action-btn.primary {
+      background: linear-gradient(135deg, rgba(30, 58, 95, 0.9), rgba(96, 165, 250, 0.9));
+      border-color: var(--accent-primary); color: white;
+    }
+
+    .tabs-container {
+      display: flex; gap: 0.25rem;
+      background: var(--bg-card); padding: 0.25rem;
+      border-radius: 0.75rem; margin-bottom: 1rem;
+      border: 1px solid var(--border); overflow-x: auto;
+    }
+
+    .tab-btn {
+      flex: 1; min-width: 100px; background: transparent; border: none;
+      color: var(--text-muted); padding: 0.6rem 1rem;
+      border-radius: 0.5rem; font-size: 0.72rem; font-weight: 500;
+      cursor: pointer; transition: all 0.2s;
+      display: flex; align-items: center; justify-content: center; gap: 0.4rem;
+      white-space: nowrap; font-family: inherit;
+    }
+    .tab-btn:hover { color: white; }
+    .tab-btn.active {
+      background: var(--bg-primary); color: white;
+    }
+    .tab-btn svg { width: 14px; height: 14px; }
+
+    main { flex: 1; display: flex; flex-direction: column; gap: 1rem; }
+    @media (min-width: 768px) { main { flex-direction: row; } }
+
+    .tab-content { display: none; flex: 1; }
+    .tab-content.active { display: flex; flex-direction: column; gap: 1rem; }
+
+    .tools-display {
+      display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;
+    }
+    .tool-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      padding: 0.35rem 0.7rem; border-radius: 9999px;
+      display: flex; align-items: center; gap: 0.35rem;
+      font-size: 0.72rem; animation: tool-in 0.3s ease;
+    }
+    @keyframes tool-in { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+    .tool-card.sensor { border-color: var(--accent-primary); }
+    .tool-card.device { border-color: var(--accent-warm); background: rgba(245, 158, 11, 0.12); }
+    .tool-close { margin-left: 0.15rem; cursor: pointer; color: #4b5563; font-size: 0.85rem; }
+    .tool-close:hover { color: var(--accent-red); }
+
+    /* VIDEO SECTION */
+    .video-section { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
+    .camera-wrapper { position: relative; width: 100%; max-width: 640px; }
+
+    .video-container {
+      position: relative; width: 100%; aspect-ratio: 4/3;
+      border-radius: 1rem; overflow: hidden;
+      border: 1.5px solid var(--border);
+      background: var(--bg-deep);
+    }
+    .video-container.active {
+      border-color: var(--border-active);
+      box-shadow: 0 0 30px rgba(96, 165, 250, 0.15);
+    }
+    video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+    video:not(.mirrored) { transform: none; }
+
+    .video-overlay {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: var(--text-dim); text-align: center; padding: 2rem;
+      background: rgba(12, 25, 41, 0.88);
+    }
+    .video-overlay p { font-size: 0.82rem; max-width: 260px; line-height: 1.6; color: var(--text-muted); }
+
+    .visualizer {
+      position: absolute; bottom: 0.75rem; right: 0.75rem;
+      width: 56px; height: 56px;
+      display: flex; align-items: center; justify-content: center; pointer-events: none;
+    }
+    .visualizer-core {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: var(--bg-card); display: flex; align-items: center; justify-content: center;
+      transition: all 0.4s; border: 1px solid var(--border);
+    }
+    .visualizer-core.speaking {
+      background: rgba(245, 158, 11, 0.3); border-color: var(--accent-warm);
+      animation: scale-pulse 0.8s infinite;
+    }
+    .visualizer-core.listening {
+      background: rgba(96, 165, 250, 0.3); border-color: var(--accent-primary);
+      box-shadow: 0 0 20px rgba(96, 165, 250, 0.3);
+    }
+    @keyframes scale-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+    .visualizer svg { width: 16px; height: 16px; color: white; }
+
+    /* CAMERA CONTROLS */
+    .camera-controls {
+      position: absolute; bottom: 1rem; left: 0.75rem; right: 0.75rem;
+      z-index: 10; display: flex; justify-content: space-between; align-items: center;
+    }
+    .camera-switch-btn {
+      background: rgba(0, 0, 0, 0.6); border: none;
+      color: white; width: 44px; height: 44px;
+      border-radius: 50%; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s; backdrop-filter: blur(8px);
+    }
+    .camera-switch-btn:hover {
+      background: rgba(96, 165, 250, 0.8);
+    }
+    .camera-switch-btn:disabled {
+      opacity: 0.5; cursor: not-allowed;
+    }
+    .camera-switch-btn svg { width: 22px; height: 22px; }
+    .camera-switch-btn.switching {
+      animation: rotate-camera 0.5s ease;
+    }
+    @keyframes rotate-camera {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .camera-button-area {
+      display: flex; justify-content: center;
+    }
+    .control-btn {
+      display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+      padding: 0.7rem 2rem; border: none; border-radius: 9999px;
+      font-weight: 600; font-size: 0.82rem; cursor: pointer;
+      transition: all 0.3s; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
+      font-family: inherit;
+    }
+    .control-btn.start {
+      background: linear-gradient(135deg, rgba(30, 58, 95, 0.95), rgba(96, 165, 250, 0.95));
+      color: white; box-shadow: 0 6px 24px rgba(96, 165, 250, 0.35);
+    }
+    .control-btn.start:hover { box-shadow: 0 10px 32px rgba(96, 165, 250, 0.45); transform: translateY(-2px); }
+    .control-btn.stop {
+      background: linear-gradient(135deg, rgba(185, 28, 28, 0.9), rgba(239, 68, 68, 0.9));
+      color: white; box-shadow: 0 6px 24px rgba(239, 68, 68, 0.35);
+    }
+    .control-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .control-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    .status-message {
+      min-height: 1.2rem; text-align: center;
+      font-weight: 500; font-size: 0.78rem; font-family: 'DM Mono', monospace;
+    }
+    .status-message.listening { color: var(--accent-primary); }
+    .status-message.speaking { color: var(--accent-warm); }
+    .status-message.error { color: var(--accent-red); }
+
+    /* TEXT INPUT SECTION */
+    .text-input-section {
+      width: 100%; max-width: 640px;
+      background: var(--bg-card); border-radius: 1rem;
+      border: 1px solid var(--border); padding: 1rem;
+      display: flex; flex-direction: column; gap: 0.75rem;
+    }
+
+    .text-input-header {
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .text-input-title {
+      font-family: 'DM Mono', monospace; font-size: 0.7rem;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--accent-warm);
+    }
+    .text-input-hint {
+      font-size: 0.62rem; color: var(--text-muted);
+    }
+
+    .text-input-wrapper {
+      display: flex; gap: 0.5rem; align-items: flex-end;
+    }
+
+    .text-input-container {
+      flex: 1; position: relative;
+    }
+
+    .text-input {
+      width: 100%; min-height: 48px; max-height: 120px;
+      padding: 0.65rem 1rem;
+      background: var(--bg-deep); border: 1px solid var(--border);
+      border-radius: 1rem; color: white; font-size: 0.85rem;
+      outline: none; font-family: inherit; resize: none;
+      line-height: 1.4; overflow-y: auto;
+      transition: border-color 0.2s;
+    }
+    .text-input:focus {
+      border-color: var(--accent-primary);
+    }
+    .text-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .send-btn {
+      background: linear-gradient(135deg, #1e3a5f, #60a5fa);
+      border: none; color: white;
+      width: 48px; height: 48px;
+      border-radius: 50%; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s; flex-shrink: 0;
+    }
+    .send-btn:hover:not(:disabled) {
+      transform: scale(1.05);
+      box-shadow: 0 4px 16px rgba(96, 165, 250, 0.4);
+    }
+    .send-btn:disabled {
+      opacity: 0.5; cursor: not-allowed;
+    }
+    .send-btn svg { width: 20px; height: 20px; }
+    .send-btn.sending {
+      animation: pulse-send 0.5s infinite;
+    }
+    @keyframes pulse-send {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(96, 165, 250, 0.4); }
+      50% { box-shadow: 0 0 0 10px rgba(96, 165, 250, 0); }
+    }
+
+    .quick-actions {
+      display: flex; gap: 0.5rem; flex-wrap: wrap;
+    }
+    .quick-action-btn {
+      background: var(--bg-deep); border: 1px solid var(--border);
+      color: var(--text-muted); padding: 0.35rem 0.75rem;
+      border-radius: 9999px; font-size: 0.65rem; cursor: pointer;
+      transition: all 0.2s; font-family: inherit;
+    }
+    .quick-action-btn:hover {
+      border-color: var(--accent-primary); color: white;
+    }
+
+    .transcription-section { width: 100%; max-height: 400px; }
+    @media (min-width: 768px) { .transcription-section { width: 400px; max-height: none; } }
+
+    .transcription-container {
+      background: var(--bg-card); backdrop-filter: blur(16px);
+      border-radius: 1rem; border: 1px solid var(--border);
+      padding: 1rem; height: 100%; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 0.5rem;
+    }
+    .transcription-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 0.5rem; border-bottom: 1px solid var(--border);
+      flex-wrap: wrap; gap: 0.5rem;
+    }
+    .transcription-header h3 {
+      font-family: 'DM Mono', monospace; color: var(--accent-warm);
+      font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em;
+    }
+    .transcription-actions { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+
+    .action-btn {
+      background: var(--bg-card); border: 1px solid var(--border);
+      color: var(--text-muted); border-radius: 0.6rem;
+      padding: 0.3rem 0.55rem; font-size: 0.62rem; cursor: pointer;
+      transition: all 0.2s; display: flex; align-items: center; gap: 0.25rem;
+      font-family: inherit;
+    }
+    .action-btn:hover { background: rgba(96, 165, 250, 0.15); color: white; border-color: var(--accent-primary); }
+    .action-btn.delete:hover { background: rgba(239, 68, 68, 0.15); border-color: var(--accent-red); color: #f87171; }
+    .action-btn svg { width: 12px; height: 12px; }
+
+    .transcription-messages {
+      flex: 1; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 0.6rem;
+    }
+    .transcription-empty {
+      color: var(--text-dim); text-align: center; padding: 1.5rem;
+      font-style: italic; font-size: 0.78rem;
+    }
+    .transcription-entry {
+      display: flex; flex-direction: column; animation: msg-in 0.3s ease;
+    }
+    @keyframes msg-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .transcription-entry.user { align-items: flex-end; }
+    .transcription-label {
+      font-family: 'DM Mono', monospace; font-size: 0.52rem;
+      text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-dim);
+      margin-bottom: 0.15rem; padding: 0 0.4rem;
+    }
+    .transcription-bubble {
+      max-width: 85%; padding: 0.55rem 0.8rem;
+      border-radius: 1rem; font-size: 0.78rem; line-height: 1.5; position: relative;
+    }
+    .transcription-entry.user .transcription-bubble {
+      background: linear-gradient(135deg, #1e3a5f, #2563eb);
+      color: white; border-top-right-radius: 0.2rem;
+    }
+    .transcription-entry.agent .transcription-bubble {
+      background: linear-gradient(135deg, #78350f, #92400e);
+      color: white; border-top-left-radius: 0.2rem;
+    }
+    .bubble-copy-btn {
+      position: absolute; top: 0.25rem; right: 0.25rem;
+      background: rgba(0, 0, 0, 0.3); border: none;
+      color: rgba(255, 255, 255, 0.5); border-radius: 0.25rem;
+      padding: 0.15rem 0.3rem; cursor: pointer; font-size: 0.58rem;
+      transition: all 0.2s; opacity: 0; display: flex; align-items: center;
+    }
+    .transcription-entry:hover .bubble-copy-btn { opacity: 1; }
+    .bubble-copy-btn:hover { background: rgba(0, 0, 0, 0.5); color: white; }
+    .bubble-copy-btn svg { width: 10px; height: 10px; }
+
+    /* EQUIPMENT PANEL */
+    .equipment-panel {
+      background: var(--bg-card); border-radius: 1rem;
+      border: 1px solid var(--border); padding: 1rem;
+    }
+    .equipment-panel-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 1rem; flex-wrap: wrap; gap: 0.75rem;
+    }
+    .equipment-panel-title {
+      font-family: 'DM Mono', monospace; font-size: 0.9rem;
+      text-transform: uppercase; color: var(--accent-primary);
+    }
+
+    .db-search { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .db-search input {
+      background: var(--bg-deep); border: 1px solid var(--border);
+      border-radius: 0.5rem; padding: 0.4rem 0.75rem; color: white;
+      font-size: 0.72rem; width: 200px; outline: none;
+      font-family: inherit;
+    }
+    .db-search input:focus { border-color: var(--accent-primary); }
+    .db-search input::placeholder { color: var(--text-dim); }
+
+    .equipment-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .equipment-card {
+      background: var(--bg-deep); border: 1px solid var(--border);
+      border-radius: 0.75rem; padding: 1rem;
+      transition: all 0.2s; cursor: pointer;
+    }
+    .equipment-card:hover {
+      border-color: var(--accent-primary);
+      transform: translateY(-2px);
+    }
+
+    .eq-card-header {
+      display: flex; align-items: center; gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+    .eq-card-icon {
+      width: 48px; height: 48px; border-radius: 0.6rem;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+    }
+    .eq-card-icon.monitor { background: rgba(59, 130, 246, 0.2); }
+    .eq-card-icon.ecg { background: rgba(239, 68, 68, 0.2); }
+    .eq-card-icon.ventilator { background: rgba(16, 185, 129, 0.2); }
+    .eq-card-icon.defibrillator { background: rgba(245, 158, 11, 0.2); }
+    .eq-card-icon.pump { background: rgba(139, 92, 246, 0.2); }
+    .eq-card-icon.other { background: rgba(96, 165, 250, 0.2); }
+
+    .eq-card-info { flex: 1; }
+    .eq-card-name { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.15rem; }
+    .eq-card-serial {
+      font-family: 'DM Mono', monospace; font-size: 0.62rem; color: var(--text-dim);
+    }
+
+    .eq-card-status {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      padding: 0.2rem 0.5rem; border-radius: 0.25rem;
+      font-size: 0.62rem; font-weight: 500;
+    }
+    .eq-card-status.operational { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+    .eq-card-status.warning { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+    .eq-card-status.critical { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+
+    .eq-card-details {
+      display: flex; flex-direction: column; gap: 0.4rem;
+      margin-top: 0.75rem; padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+    }
+    .eq-card-detail {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-size: 0.72rem; color: var(--text-muted);
+    }
+    .eq-card-detail-icon { font-size: 0.85rem; }
+
+    .eq-card-actions {
+      display: flex; gap: 0.5rem; margin-top: 0.75rem;
+      justify-content: flex-end;
+    }
+
+    .eq-action-btn {
+      background: var(--bg-card); border: 1px solid var(--border);
+      color: var(--text-muted); padding: 0.35rem 0.6rem;
+      border-radius: 0.35rem; font-size: 0.62rem; cursor: pointer;
+      transition: all 0.2s; display: flex; align-items: center; gap: 0.25rem;
+      font-family: inherit;
+    }
+    .eq-action-btn:hover { background: rgba(96, 165, 250, 0.15); color: white; border-color: var(--accent-primary); }
+    .eq-action-btn.danger:hover { background: rgba(239, 68, 68, 0.15); border-color: var(--accent-red); color: #f87171; }
+    .eq-action-btn svg { width: 12px; height: 12px; }
+
+    .equipment-stats {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      margin-bottom: 1rem; padding: 0.75rem;
+      background: var(--bg-deep); border-radius: 0.5rem;
+    }
+    .eq-stat {
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .eq-stat-icon {
+      width: 32px; height: 32px; border-radius: 0.4rem;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+    }
+    .eq-stat-value { font-weight: 700; font-size: 1.1rem; }
+    .eq-stat-label { font-size: 0.58rem; color: var(--text-dim); text-transform: uppercase; }
+
+    /* Modal */
+    .modal {
+      position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      display: none; align-items: center; justify-content: center;
+      z-index: 1000; padding: 1rem; backdrop-filter: blur(8px);
+    }
+    .modal.show { display: flex; }
+    .modal-content {
+      background: linear-gradient(160deg, #0c1929, #1e3a5f);
+      border: 1px solid var(--accent-primary); border-radius: 1rem;
+      padding: 1.5rem; max-width: 600px; width: 100%;
+      max-height: 85vh; overflow-y: auto;
+    }
+    .modal-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 1rem;
+    }
+    .modal-title {
+      font-family: 'Instrument Serif', Georgia, serif;
+      color: var(--accent-warm); font-size: 1.1rem;
+    }
+    .modal-close {
+      background: none; border: none; color: var(--text-muted);
+      font-size: 1.5rem; cursor: pointer;
+    }
+    .modal-close:hover { color: white; }
+
+    .form-group { margin-bottom: 1rem; }
+    .form-label {
+      display: block; font-size: 0.72rem; font-weight: 500;
+      color: var(--text-secondary); margin-bottom: 0.35rem;
+    }
+    .form-input, .form-select {
+      width: 100%; padding: 0.6rem 0.85rem;
+      background: var(--bg-deep); border: 1px solid var(--border);
+      border-radius: 0.5rem; color: white; font-size: 0.78rem;
+      outline: none; font-family: inherit;
+    }
+    .form-input:focus, .form-select:focus { border-color: var(--accent-primary); }
+
+    .modal-footer {
+      display: flex; gap: 0.75rem; justify-content: flex-end;
+    }
+    .modal-btn {
+      padding: 0.6rem 1.2rem; border: none; border-radius: 0.5rem;
+      font-size: 0.78rem; font-weight: 500; cursor: pointer;
+      transition: all 0.2s; font-family: inherit;
+    }
+    .modal-btn.primary {
+      background: linear-gradient(135deg, #1e3a5f, #60a5fa); color: white;
+    }
+    .modal-btn.primary:hover { box-shadow: 0 4px 16px rgba(96, 165, 250, 0.4); }
+    .modal-btn.secondary {
+      background: var(--bg-deep); border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    .modal-btn.secondary:hover { border-color: var(--accent-primary); color: white; }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 1.5rem; left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: rgba(30, 58, 95, 0.95); border: 1px solid var(--accent-primary);
+      color: white; padding: 0.6rem 1.2rem; border-radius: 9999px;
+      font-size: 0.78rem; z-index: 2000; backdrop-filter: blur(16px);
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex; align-items: center; gap: 0.4rem;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .toast.error { border-color: var(--accent-red); background: rgba(127, 29, 29, 0.95); }
+    .toast.success { border-color: var(--accent-green); background: rgba(6, 78, 59, 0.95); }
+
+    /* API Key Prompt */
+    .api-key-prompt {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85);
+      display: none; align-items: center; justify-content: center;
+      z-index: 1000; padding: 1rem; backdrop-filter: blur(8px);
+    }
+    .api-key-prompt.show { display: flex; }
+    .api-key-dialog {
+      background: linear-gradient(160deg, #0c1929, #1e3a5f);
+      border: 1px solid var(--accent-primary); border-radius: 1rem;
+      padding: 1.5rem; max-width: 420px; width: 100%;
+    }
+    .api-key-dialog h2 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      color: var(--accent-warm); font-size: 1.15rem; margin-bottom: 0.6rem;
+    }
+    .api-key-dialog p { color: var(--text-muted); font-size: 0.78rem; line-height: 1.5; margin-bottom: 1rem; }
+    .api-key-dialog input {
+      width: 100%; padding: 0.65rem 0.85rem;
+      background: var(--bg-deep); border: 1px solid var(--accent-primary);
+      border-radius: 0.6rem; color: white; font-size: 0.8rem;
+      margin-bottom: 0.8rem; outline: none; font-family: 'DM Mono', monospace;
+    }
+    .api-key-dialog input:focus { border-color: var(--accent-secondary); }
+    .api-key-dialog .dialog-btn {
+      width: 100%; padding: 0.65rem; border: none; border-radius: 0.6rem;
+      background: linear-gradient(135deg, #1e3a5f, #60a5fa);
+      color: white; font-weight: 600; font-size: 0.82rem;
+      cursor: pointer; font-family: inherit;
+    }
+    .api-key-dialog a { color: var(--accent-primary); }
+
+    /* Loading */
+    .loading-overlay {
+      position: fixed; inset: 0;
+      background: rgba(12, 25, 41, 0.95);
+      display: none; align-items: center; justify-content: center;
+      flex-direction: column; gap: 1rem; z-index: 500;
+      backdrop-filter: blur(8px);
+    }
+    .loading-overlay.show { display: flex; }
+    .loading-spinner {
+      width: 40px; height: 40px;
+      border: 3px solid var(--border);
+      border-top-color: var(--accent-primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-text {
+      font-family: 'DM Mono', monospace; color: var(--text-muted); font-size: 0.78rem;
+    }
+
+    canvas { display: none; }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(96, 165, 250, 0.3); border-radius: 2px; }
+
+    @media (max-width: 767px) {
+      .brand-text h1 { font-size: 1.2rem; }
+      .container { padding: 0.75rem; }
+      .equipment-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1e40af">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Maintenance PRO">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(console.error);
+      });
+    }
+  </script>
+
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo-container">
+        <div class="med-logo">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1><span class="med">Maintenance</span> <span class="instrument">Médicale PRO</span></h1>
+          <p class="subtitle">Assistant expert biomédical complet</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="status-indicator">
+          <div class="status-dot" id="statusDot"></div>
+          <span class="status-text" id="statusText">PRÊT</span>
+        </div>
+        <div class="header-actions">
+          <button class="header-action-btn" onclick="exportSession()" title="Exporter">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+            Exporter
+          </button>
+          <button class="header-action-btn primary" onclick="openModal('newEquipmentModal')">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" /></svg>
+            Nouvel Équipement
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="tools-display" id="toolsDisplay"></div>
+
+    <div class="tabs-container">
+      <button class="tab-btn active" data-tab="consultation">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+        Consultation
+      </button>
+      <button class="tab-btn" data-tab="equipment">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
+        Base Équipements
+      </button>
+    </div>
+
+    <main>
+      <!-- TAB: CONSULTATION -->
+      <div class="tab-content active" id="tab-consultation">
+        <div class="video-section">
+          <div class="camera-wrapper">
+            <div class="video-container" id="videoContainer">
+              <video id="video" autoplay playsinline muted></video>
+              <div class="video-overlay" id="videoOverlay">
+                <div class="camera-icon">🔧</div>
+                <p>Cliquez pour démarrer votre consultation en maintenance médicale</p>
+              </div>
+              <div class="visualizer">
+                <div class="visualizer-core" id="visualizerCore">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+                  </svg>
+                </div>
+              </div>
+              
+              <!-- Camera Controls -->
+              <div class="camera-controls">
+                <button id="switchCameraBtn" class="camera-switch-btn" onclick="switchCamera()" title="Changer de caméra" disabled>
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2H20v-5h.581M4 11v5h.582m15.356 2H20v-5h.581M12 9a3 3 0 100 6 3 3 0 000-6zM7 9a1 1 0 100-2 1 1 0 000 2zm10 0a1 1 0 100-2 1 1 0 000 2z" />
+                  </svg>
+                </button>
+                <div class="camera-button-area">
+                  <button id="controlBtn" class="control-btn start">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                    </svg>
+                    <span id="btnText">Démarrer</span>
+                  </button>
+                </div>
+              </div>
+              <canvas id="canvas"></canvas>
+            </div>
+          </div>
+          <div class="status-message" id="statusMessage"></div>
+        </div>
+
+        <!-- Text Input Section -->
+        <div class="text-input-section">
+          <div class="text-input-header">
+            <span class="text-input-title">💬 Question écrite</span>
+            <span class="text-input-hint">Tapez votre question ou utilisez les actions rapides</span>
+          </div>
+          
+          <div class="text-input-wrapper">
+            <div class="text-input-container">
+              <textarea 
+                id="textInput" 
+                class="text-input" 
+                placeholder="Tapez votre question ici... (ex: Où est le monitor CARDIOSYS?)"
+                rows="1"
+                oninput="autoResize(this)"
+                onkeydown="handleTextKeydown(event)"
+              ></textarea>
+            </div>
+            <button id="sendTextBtn" class="send-btn" onclick="sendTextMessage()" disabled>
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+              </svg>
+            </button>
+          </div>
+          
+          <div class="quick-actions">
+            <button class="quick-action-btn" onclick="setQuickQuestion('État du monitor CARDIOSYS?')">📺 État monitor</button>
+            <button class="quick-action-btn" onclick="setQuickQuestion('Numéro de série du défibrillateur?')">⚡ Numéro série défibrillateur</button>
+            <button class="quick-action-btn" onclick="setQuickQuestion('Tous les équipements en alerte?')">⚠️ Équipements en alerte</button>
+            <button class="quick-action-btn" onclick="setQuickQuestion('Maintenances planifiées?')">📅 Maintenances</button>
+          </div>
+        </div>
+
+        <div class="transcription-section">
+          <div class="transcription-container">
+            <div class="transcription-header">
+              <h3>📋 Conversation</h3>
+              <div class="transcription-actions">
+                <button class="action-btn" onclick="copyAllConversation()">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+                  Copier
+                </button>
+                <button class="action-btn" onclick="saveSession()">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" /></svg>
+                  Sauvegarder
+                </button>
+                <button class="action-btn delete" onclick="deleteAllConversation()">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                  Supprimer
+                </button>
+              </div>
+            </div>
+            <div class="transcription-messages" id="transcriptionMessages">
+              <div class="transcription-empty">
+                La transcription apparaîtra ici...<br><br>
+                <strong>💡 L'assistant connaît maintenant tous vos équipements!</strong><br>
+                Demandez par exemple:<br>
+                • "Où est le monitor CARDIOSYS?"<br>
+                • "Quel est le numéro de série du défibrillateur?"<br>
+                • "État de l'ECG Schiller?"<br>
+                • "Tous les équipements du bloc opératoire"
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: EQUIPMENT DATABASE -->
+      <div class="tab-content" id="tab-equipment">
+        <div class="equipment-panel">
+          <div class="equipment-panel-header">
+            <h2 class="equipment-panel-title">🏥 Base des Équipements Biomédicaux</h2>
+            <div class="db-search">
+              <input type="text" id="dbSearchInput" placeholder="Rechercher par nom, série, local..." oninput="renderEquipment()">
+            </div>
+          </div>
+
+          <div class="equipment-stats">
+            <div class="eq-stat">
+              <div class="eq-stat-icon" style="background: rgba(59, 130, 246, 0.2);">🏥</div>
+              <div>
+                <div class="eq-stat-value" id="eqCount">0</div>
+                <div class="eq-stat-label">Total</div>
+              </div>
+            </div>
+            <div class="eq-stat">
+              <div class="eq-stat-icon" style="background: rgba(16, 185, 129, 0.2);">✅</div>
+              <div>
+                <div class="eq-stat-value" id="eqOperational">0</div>
+                <div class="eq-stat-label">Opérationnels</div>
+              </div>
+            </div>
+            <div class="eq-stat">
+              <div class="eq-stat-icon" style="background: rgba(245, 158, 11, 0.2);">⚠️</div>
+              <div>
+                <div class="eq-stat-value" id="eqWarning">0</div>
+                <div class="eq-stat-label">Alertes</div>
+              </div>
+            </div>
+            <div class="eq-stat">
+              <div class="eq-stat-icon" style="background: rgba(239, 68, 68, 0.2);">❌</div>
+              <div>
+                <div class="eq-stat-value" id="eqCritical">0</div>
+                <div class="eq-stat-label">Critiques</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="equipment-grid" id="equipmentGrid">
+            <!-- Equipment cards will be rendered here -->
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- NEW EQUIPMENT MODAL -->
+  <div class="modal" id="newEquipmentModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">➕ Nouvel Équipement</h3>
+        <button class="modal-close" onclick="closeModal('newEquipmentModal')">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Nom de l'équipement *</label>
+          <input type="text" class="form-input" id="eqName" placeholder="Ex: Monitor patient CARDIOSYS CS-300">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Type</label>
+          <select class="form-select" id="eqType">
+            <option value="monitor">Moniteur patient</option>
+            <option value="ecg">ECG / Électrocardiographe</option>
+            <option value="ventilator">Ventilateur</option>
+            <option value="defibrillator">Défibrillateur</option>
+            <option value="pump">Pompe à perfusion</option>
+            <option value="infusion">Infusion pump</option>
+            <option value="anesthesia">Appareil d'anesthésie</option>
+            <option value="radiology">Radiologie</option>
+            <option value="laboratory">Laboratoire</option>
+            <option value="sterilization">Stérilisation</option>
+            <option value="other">Autre</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Numéro de série *</label>
+          <input type="text" class="form-input" id="eqSerial" placeholder="Ex: SN-2024-001234">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Localisation / Bloc *</label>
+          <input type="text" class="form-input" id="eqLocation" placeholder="Ex: Bloc opératoire - Salle 1">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Service / Département</label>
+          <input type="text" class="form-input" id="eqDepartment" placeholder="Ex: Chirurgie">
+        </div>
+        <div class="form-group">
+          <label class="form-label">État initial</label>
+          <select class="form-select" id="eqStatus">
+            <option value="operational">Opérationnel</option>
+            <option value="warning">En alerte</option>
+            <option value="critical">Hors service</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Marque / Fabricant</label>
+          <input type="text" class="form-input" id="eqBrand" placeholder="Ex: GE, Philips, Schiller">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Modèle</label>
+          <input type="text" class="form-input" id="eqModel" placeholder="Ex: CARDIOSYS CS-300">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Date d'acquisition</label>
+          <input type="date" class="form-input" id="eqAcquisitionDate">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Observations</label>
+          <input type="text" class="form-input" id="eqNotes" placeholder="Notes ou remarques...">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="modal-btn secondary" onclick="closeModal('newEquipmentModal')">Annuler</button>
+        <button class="modal-btn primary" onclick="addEquipment()">Ajouter l'équipement</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDIT EQUIPMENT MODAL -->
+  <div class="modal" id="editEquipmentModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">✏️ Modifier Équipement</h3>
+        <button class="modal-close" onclick="closeModal('editEquipmentModal')">×</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="editEqId">
+        <div class="form-group">
+          <label class="form-label">Nom de l'équipement</label>
+          <input type="text" class="form-input" id="editEqName">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Numéro de série</label>
+          <input type="text" class="form-input" id="editEqSerial">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Localisation / Bloc</label>
+          <input type="text" class="form-input" id="editEqLocation">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Service / Département</label>
+          <input type="text" class="form-input" id="editEqDepartment">
+        </div>
+        <div class="form-group">
+          <label class="form-label">État</label>
+          <select class="form-select" id="editEqStatus">
+            <option value="operational">Opérationnel</option>
+            <option value="warning">En alerte</option>
+            <option value="critical">Hors service</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Observations</label>
+          <input type="text" class="form-input" id="editEqNotes">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="modal-btn secondary" onclick="closeModal('editEquipmentModal')">Annuler</button>
+        <button class="modal-btn primary" onclick="saveEquipmentEdit()">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <div class="api-key-prompt" id="apiKeyPrompt">
+    <div class="api-key-dialog">
+      <h2>Clé API Gemini requise</h2>
+      <p>Entrez votre clé API Gemini pour activer l'assistant. Obtenez-la sur <a href="https://aistudio.google.com/apikey" target="_blank">Google AI Studio</a>.</p>
+      <input type="password" id="apiKeyInput" placeholder="Entrez votre clé API...">
+      <button id="saveApiKeyBtn" class="dialog-btn">Enregistrer et démarrer</button>
+    </div>
+  </div>
+
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-spinner"></div>
+    <div class="loading-text" id="loadingText">Initialisation...</div>
+  </div>
+
+  <script>
+    (function() {
+      'use strict';
+
+      // ─── STATE ───
+      const state = {
+        status: 'IDLE',
+        session: null,
+        mediaStream: null,
+        audioContextIn: null,
+        audioContextOut: null,
+        nextStartTime: 0,
+        activeSources: new Set(),
+        frameInterval: null,
+        currentInputTranscription: '',
+        currentOutputTranscription: '',
+        transcriptions: [],
+        currentProject: null,
+        apiKey: localStorage.getItem('gemini_med_api_key'),
+        genAI: null,
+        isClosing: false,
+        currentTab: 'consultation',
+        equipmentDB: JSON.parse(localStorage.getItem('med_equipment_db') || '[]'),
+        savedSessions: JSON.parse(localStorage.getItem('med_sessions') || '[]'),
+        currentFacingMode: 'environment'
+      };
+
+      // Default equipment database - 50 items
+      if (state.equipmentDB.length === 0) {
+        state.equipmentDB = [
+          // ─── MONITEURS PATIENTS (8) ───
+          { id: '1', name: 'Monitor patient CARDIOSYS CS-300', type: 'monitor', serial: 'SN-CARD-2023-001234', location: 'Bloc opératoire - Salle 1', department: 'Chirurgie', brand: 'GE Healthcare', model: 'CARDIOSYS CS-300', status: 'operational', acquisitionDate: '2023-06-15', notes: '' },
+          { id: '2', name: 'Monitor multiparamétrique IntelliVue MX450', type: 'monitor', serial: 'SN-PHIL-2022-005678', location: 'Réanimation - Salle A', department: 'Réanimation', brand: 'Philips', model: 'IntelliVue MX450', status: 'operational', acquisitionDate: '2022-11-05', notes: '' },
+          { id: '3', name: 'Scope de transport Vitalink', type: 'monitor', serial: 'SN-VIT-2023-008901', location: 'Urgences - Zone triage', department: 'Urgences', brand: 'Spencer', model: 'Vitalink Mobile', status: 'operational', acquisitionDate: '2023-02-20', notes: '' },
+          { id: '4', name: 'Monitor bedside CARESCAPE', type: 'monitor', serial: 'SN-GE-2021-003456', location: 'USC - Chambre 12', department: 'Soins intensifs', brand: 'GE Healthcare', model: 'CARESCAPE B850', status: 'warning', acquisitionDate: '2021-09-10', notes: 'Batterie faible' },
+          { id: '5', name: 'Monitor central Surveillance Station', type: 'monitor', serial: 'SN-SURV-2022-007890', location: 'Poste infirmier - Etage 2', department: 'Cardiologie', brand: 'Philips', model: 'IntelliVue X2', status: 'operational', acquisitionDate: '2022-04-15', notes: '' },
+          { id: '6', name: 'Centrale de surveillance pédiatrique', type: 'monitor', serial: 'SN-INT-CENT-2023-001234', location: 'Pédiatrie - Poste soins', department: 'Pédiatrie', brand: 'Intellect', model: 'NurtureView', status: 'operational', acquisitionDate: '2023-09-05', notes: '' },
+          { id: '7', name: 'Monitor transport B40', type: 'monitor', serial: 'SN-GE-B40-2023-002345', location: 'Urgences - Salle de déchocage', department: 'Urgences', brand: 'GE Healthcare', model: 'B40', status: 'operational', acquisitionDate: '2023-03-08', notes: '' },
+          { id: '8', name: 'Monitor multiparamétrique Nihon Kohden BSM-3500', type: 'monitor', serial: 'SN-NK-BSM-2022-006789', location: 'Neurologie - Salle surveillance', department: 'Neurologie', brand: 'Nihon Kohden', model: 'BSM-3500', status: 'warning', acquisitionDate: '2022-07-14', notes: 'Calibration SpO2 requise' },
+
+          // ─── ECG (4) ───
+          { id: '9', name: 'ECG Schiller AT-102', type: 'ecg', serial: 'SN-SCH-2022-005621', location: "Cardiologie - Salle d'examens", department: 'Cardiologie', brand: 'Schiller', model: 'AT-102', status: 'operational', acquisitionDate: '2022-03-20', notes: '' },
+          { id: '10', name: 'ECG papier MAC-2000', type: 'ecg', serial: 'SN-GE-ECG-2021-002345', location: 'Consultations - Bureau 5', department: 'Cardiologie', brand: 'GE Healthcare', model: 'MAC 2000', status: 'operational', acquisitionDate: '2021-07-08', notes: '' },
+          { id: '11', name: 'Holter cardiologique DR180', type: 'ecg', serial: 'SN-SCH-HOLT-2023-006789', location: 'Cardiologie - Bureau 8', department: 'Cardiologie', brand: 'Schiller', model: 'DR180', status: 'operational', acquisitionDate: '2023-01-12', notes: '' },
+          { id: '12', name: 'ECG 12 dérivations CardioPart 12 Blue', type: 'ecg', serial: 'SN-ALL-CP-2023-001234', location: 'Médecine générale - Bureau 3', department: 'Médecine générale', brand: 'Alliance Medical', model: 'CardioPart 12 Blue', status: 'operational', acquisitionDate: '2023-09-01', notes: '' },
+
+          // ─── VENTILATEURS (5) ───
+          { id: '13', name: 'Ventilateur Hamilton C6', type: 'ventilator', serial: 'SN-HAM-2024-008901', location: 'Réanimation - Lit 12', department: 'Réanimation', brand: 'Hamilton Medical', model: 'C6', status: 'operational', acquisitionDate: '2024-01-10', notes: '' },
+          { id: '14', name: 'Ventilateur Evita V300', type: 'ventilator', serial: 'SN-DRA-2023-001234', location: 'Réanimation - Lit 5', department: 'Réanimation', brand: 'Dräger', model: 'Evita V300', status: 'operational', acquisitionDate: '2023-05-22', notes: '' },
+          { id: '15', name: 'CPAP de transport MiniComp', type: 'ventilator', serial: 'SN-MED-2022-005678', location: 'Urgences - Box 3', department: 'Urgences', brand: 'Air Liquide', model: 'MiniComp', status: 'operational', acquisitionDate: '2022-09-15', notes: '' },
+          { id: '16', name: 'Ventilateur Servo-u', type: 'ventilator', serial: 'SN-GET-SU-2023-004567', location: 'Réanimation - Lit 9', department: 'Réanimation', brand: 'Getinge', model: 'Servo-u', status: 'operational', acquisitionDate: '2023-08-22', notes: '' },
+          { id: '17', name: 'Ventilateur non invasif Lumis 150 VPAP ST', type: 'ventilator', serial: 'SN-RES-LUM-2023-008901', location: 'Pneumologie - Chambre 8', department: 'Pneumologie', brand: 'ResMed', model: 'Lumis 150 VPAP ST', status: 'operational', acquisitionDate: '2023-05-17', notes: '' },
+
+          // ─── DÉFIBRILLATEURS (6) ───
+          { id: '18', name: 'Défibrillateur Zoll AED Plus', type: 'defibrillator', serial: 'SN-ZOLL-2021-003456', location: 'Urgences - Armoire 1', department: 'Urgences', brand: 'Zoll', model: 'AED Plus', status: 'operational', acquisitionDate: '2021-09-01', notes: '' },
+          { id: '19', name: 'Défibrillateur LIFEPAK 15', type: 'defibrillator', serial: 'SN-STRYK-2022-007890', location: 'SAMU - Véhicule SMUR 1', department: 'SAMU', brand: 'Stryker', model: 'LIFEPAK 15', status: 'operational', acquisitionDate: '2022-02-28', notes: '' },
+          { id: '20', name: 'Défibrillateur HeartStart MRx', type: 'defibrillator', serial: 'SN-PHI-DEF-2021-002345', location: 'Bloc opératoire - Salle 2', department: 'Chirurgie', brand: 'Philips', model: 'HeartStart MRx', status: 'warning', acquisitionDate: '2021-11-15', notes: 'Electrodes à remplacer' },
+          { id: '21', name: 'Cardioverteur implantable Visia AF MRI', type: 'defibrillator', serial: 'SN-MED-ICD-2023-006789', location: 'Cardiologie - Stock', department: 'Cardiologie', brand: 'Medtronic', model: 'Visia AF MRI', status: 'operational', acquisitionDate: '2023-08-05', notes: 'En attente pose' },
+          { id: '22', name: 'Défibrillateur Biphasé Cardiolife TEC-5600', type: 'defibrillator', serial: 'SN-NK-TEC-2022-003456', location: 'Cardiologie - Salle de soins intensifs', department: 'Cardiologie', brand: 'Nihon Kohden', model: 'TEC-5600', status: 'operational', acquisitionDate: '2022-10-05', notes: '' },
+          { id: '23', name: 'Défibrillateur externe automatique HeartOn A15', type: 'defibrillator', serial: 'SN-MED-A15-2023-007890', location: "Hall d'accueil - Rez-de-chaussée", department: 'Accueil', brand: 'Meditronic', model: 'HeartOn A15', status: 'operational', acquisitionDate: '2023-02-28', notes: 'DAE public - vérification mensuelle' },
+
+          // ─── POMPES PERFUSION (5) ───
+          { id: '24', name: 'Seringue pump Fresenius Agilia', type: 'pump', serial: 'SN-FRE-2023-008901', location: 'Oncologie - Salle 4', department: 'Oncologie', brand: 'Fresenius', model: 'Agilia', status: 'operational', acquisitionDate: '2023-02-28', notes: '' },
+          { id: '25', name: 'Pompe à perfusion Alaris PC', type: 'pump', serial: 'SN-CARE-2022-001234', location: 'Réanimation - Lit 8', department: 'Réanimation', brand: 'BD', model: 'Alaris PC', status: 'operational', acquisitionDate: '2022-06-10', notes: '' },
+          { id: '26', name: 'Pompe nutritive Kangaroo Joey', type: 'pump', serial: 'SN-KNG-2023-005678', location: 'Gastro-entérologie - Chambre 15', department: 'Gastro', brand: 'Nestle', model: 'Kangaroo Joey', status: 'warning', acquisitionDate: '2023-04-18', notes: 'Débit capricieux' },
+          { id: '27', name: 'Pompe à perfusion volumétrique Infusomat Space', type: 'pump', serial: 'SN-BRA-INF-2023-009012', location: 'Réanimation - Lit 3', department: 'Réanimation', brand: 'B. Braun', model: 'Infusomat Space', status: 'operational', acquisitionDate: '2023-04-10', notes: '' },
+          { id: '28', name: 'Seringue électrique Perfusor Space', type: 'pump', serial: 'SN-BRA-SER-2022-003456', location: 'Bloc opératoire - Salle 4', department: 'Chirurgie', brand: 'B. Braun', model: 'Perfusor Space', status: 'operational', acquisitionDate: '2022-09-18', notes: '' },
+
+          // ─── ANESTHÉSIE (4) ───
+          { id: '29', name: "Appareil d'anesthésie Fabius Tiro", type: 'anesthesia', serial: 'SN-DRA-AN-2022-007890', location: 'Bloc opératoire - Salle 3', department: 'Chirurgie', brand: 'Dräger', model: 'Fabius Tiro', status: 'operational', acquisitionDate: '2022-08-12', notes: '' },
+          { id: '30', name: "Appareil d'anesthésie Aespire View", type: 'anesthesia', serial: 'SN-GE-AN-2021-003456', location: 'Bloc opératoire - Salle 5', department: 'Chirurgie', brand: 'GE Healthcare', model: 'Aespire View', status: 'operational', acquisitionDate: '2021-12-05', notes: '' },
+          { id: '31', name: "Appareil d'anesthésie Perseus A500", type: 'anesthesia', serial: 'SN-DRA-PER-2023-007891', location: 'Bloc opératoire - Salle 6', department: 'Chirurgie', brand: 'Dräger', model: 'Perseus A500', status: 'operational', acquisitionDate: '2023-01-20', notes: '' },
+          { id: '32', name: "Station d'anesthésie Atlan A350", type: 'anesthesia', serial: 'SN-DRA-ATL-2024-001234', location: 'Bloc opératoire - Salle 7', department: 'Chirurgie', brand: 'Dräger', model: 'Atlan A350', status: 'operational', acquisitionDate: '2024-02-15', notes: 'Nouvelle installation' },
+
+          // ─── RADIOLOGIE (6) ───
+          { id: '33', name: 'Radiographie mobile Juno', type: 'radiology', serial: 'SN-GE-RX-2023-001234', location: 'Imagerie - Couloir central', department: 'Radiologie', brand: 'GE Healthcare', model: 'Juno', status: 'operational', acquisitionDate: '2023-03-25', notes: '' },
+          { id: '34', name: 'Échographe CX50', type: 'radiology', serial: 'SN-PHI-US-2022-005678', location: 'Imagerie - Salle échographie 1', department: 'Radiologie', brand: 'Philips', model: 'CX50', status: 'operational', acquisitionDate: '2022-07-20', notes: '' },
+          { id: '35', name: 'Scanner SOMATOM go.Top', type: 'radiology', serial: 'SN-SIE-CT-2021-007890', location: 'Imagerie - Scanner', department: 'Radiologie', brand: 'Siemens', model: 'SOMATOM go.Top', status: 'operational', acquisitionDate: '2021-05-15', notes: '' },
+          { id: '36', name: 'Échographe portable Vscan Air', type: 'radiology', serial: 'SN-GE-VSC-2023-005678', location: 'Urgences - Bureau triage', department: 'Urgences', brand: 'GE Healthcare', model: 'Vscan Air', status: 'operational', acquisitionDate: '2023-06-12', notes: 'Échographe point-of-care' },
+          { id: '37', name: 'Échographe Affiniti 70', type: 'radiology', serial: 'SN-PHI-AFF-2022-009012', location: 'Gynécologie - Salle écho 2', department: 'Gynécologie', brand: 'Philips', model: 'Affiniti 70', status: 'operational', acquisitionDate: '2022-11-30', notes: '' },
+          { id: '38', name: 'IRM Magnetom Vida 3T', type: 'radiology', serial: 'SN-SIE-MRI-2022-001234', location: 'Imagerie - Salle IRM', department: 'Radiologie', brand: 'Siemens', model: 'Magnetom Vida 3T', status: 'operational', acquisitionDate: '2022-01-15', notes: 'Maintenance cryogène trimestrielle' },
+
+          // ─── LABORATOIRE (4) ───
+          { id: '39', name: 'Analyseur biochimique Architect c16000', type: 'laboratory', serial: 'SN-ABB-LAB-2022-001234', location: 'Laboratoire - Paillasse biochimie', department: 'Laboratoire', brand: 'Abbott', model: 'Architect c16000', status: 'operational', acquisitionDate: '2022-01-30', notes: '' },
+          { id: '40', name: "Analyseur d'hématologie Sysmex XN-1000", type: 'laboratory', serial: 'SN-SYS-HEM-2021-005678', location: 'Laboratoire - Paillasse hématologie', department: 'Laboratoire', brand: 'Sysmex', model: 'XN-1000', status: 'operational', acquisitionDate: '2021-10-08', notes: '' },
+          { id: '41', name: "Analyseur de gaz du sang ABL90 FLEX", type: 'laboratory', serial: 'SN-RAD-ABL-2023-002345', location: 'Réanimation - Poste soins', department: 'Réanimation', brand: 'Radiometer', model: 'ABL90 FLEX', status: 'operational', acquisitionDate: '2023-07-20', notes: '' },
+          { id: '42', name: "Analyseur d'immunologie Alinity i", type: 'laboratory', serial: 'SN-ABB-ALI-2023-006789', location: 'Laboratoire - Paillasse immunologie', department: 'Laboratoire', brand: 'Abbott', model: 'Alinity i', status: 'operational', acquisitionDate: '2023-10-12', notes: '' },
+
+          // ─── STÉRILISATION (3) ───
+          { id: '43', name: 'Autoclave Melag Vacuklav 24B+', type: 'sterilization', serial: 'SN-MEL-STE-2020-007890', location: 'Stérilisation - Local technique', department: 'Stérilisation', brand: 'Melag', model: 'Vacuklav 24B+', status: 'warning', acquisitionDate: '2020-04-01', notes: 'Joint porte usé' },
+          { id: '44', name: 'Laveur-désinfecteur Miele PG 8582', type: 'sterilization', serial: 'SN-MIE-LD-2021-001234', location: 'Stérilisation - Salle nettoyage', department: 'Stérilisation', brand: 'Miele', model: 'PG 8582', status: 'operational', acquisitionDate: '2021-06-22', notes: '' },
+          { id: '45', name: 'Autoclave de table Tuttnauer 2540M', type: 'sterilization', serial: 'SN-TUT-2540-2022-005678', location: 'Chirurgie ambulatoire - Local stérilisation', department: 'Chirurgie ambulatoire', brand: 'Tuttnauer', model: '2540M', status: 'operational', acquisitionDate: '2022-06-15', notes: '' },
+
+          // ─── AUTRES (5) ───
+          { id: '46', name: 'Oxymètre de pouls Masimo Radical-7', type: 'other', serial: 'SN-MAS-OX-2023-005678', location: 'Pneumologie - Consultation', department: 'Pneumologie', brand: 'Masimo', model: 'Radical-7', status: 'operational', acquisitionDate: '2023-07-15', notes: '' },
+          { id: '47', name: 'Bilirubinomètre BiliChek', type: 'other', serial: 'SN-PHI-BIL-2022-008901', location: 'Pédiatrie - Nursery', department: 'Pédiatrie', brand: 'Philips', model: 'BiliChek', status: 'operational', acquisitionDate: '2022-04-10', notes: '' },
+          { id: '48', name: 'Capnographe Masimo EMMA', type: 'other', serial: 'SN-MAS-EMM-2023-004567', location: "Urgences - Chariot d'urgence 1", department: 'Urgences', brand: 'Masimo', model: 'EMMA', status: 'operational', acquisitionDate: '2023-04-05', notes: '' },
+          { id: '49', name: 'Aspirateur chirurgical SurgiVac 300', type: 'other', serial: 'SN-ALL-SV-2022-008901', location: 'Bloc opératoire - Stockage central', department: 'Chirurgie', brand: 'Alliance Medical', model: 'SurgiVac 300', status: 'operational', acquisitionDate: '2022-08-30', notes: '' },
+          { id: '50', name: 'Thermomètre tympanique Genius 2', type: 'other', serial: 'SN-COV-G2-2023-001234', location: 'Pédiatrie - Poste infirmier', department: 'Pédiatrie', brand: 'Covidien', model: 'Genius 2', status: 'operational', acquisitionDate: '2023-03-15', notes: '' }
+        ];
+        localStorage.setItem('med_equipment_db', JSON.stringify(state.equipmentDB));
+      }
+
+      // ─── ELEMENTS ───
+      const el = {
+        statusDot: document.getElementById('statusDot'),
+        statusText: document.getElementById('statusText'),
+        statusMessage: document.getElementById('statusMessage'),
+        video: document.getElementById('video'),
+        canvas: document.getElementById('canvas'),
+        videoContainer: document.getElementById('videoContainer'),
+        videoOverlay: document.getElementById('videoOverlay'),
+        visualizerCore: document.getElementById('visualizerCore'),
+        transcriptionMessages: document.getElementById('transcriptionMessages'),
+        toolsDisplay: document.getElementById('toolsDisplay'),
+        controlBtn: document.getElementById('controlBtn'),
+        btnText: document.getElementById('btnText'),
+        switchCameraBtn: document.getElementById('switchCameraBtn'),
+        textInput: document.getElementById('textInput'),
+        sendTextBtn: document.getElementById('sendTextBtn'),
+        apiKeyPrompt: document.getElementById('apiKeyPrompt'),
+        apiKeyInput: document.getElementById('apiKeyInput'),
+        saveApiKeyBtn: document.getElementById('saveApiKeyBtn'),
+        toast: document.getElementById('toast'),
+        loadingOverlay: document.getElementById('loadingOverlay'),
+        loadingText: document.getElementById('loadingText')
+      };
+
+      // ─── TEXT INPUT HELPERS ───
+      window.autoResize = function(textarea) {
+        textarea.style.height = 'auto';
+        textarea.style.height = Math.min(textarea.scrollHeight, 120) + 'px';
+      };
+
+      window.setQuickQuestion = function(question) {
+        el.textInput.value = question;
+        el.textInput.focus();
+        autoResize(el.textInput);
+        el.sendTextBtn.disabled = false;
+      };
+
+      window.handleTextKeydown = function(event) {
+        if (event.key === 'Enter' && !event.shiftKey) {
+          event.preventDefault();
+          sendTextMessage();
+        }
+      };
+
+      window.sendTextMessage = async function() {
+        var text = el.textInput.value.trim();
+        if (!text) return;
+        
+        el.sendTextBtn.classList.add('sending');
+        el.sendTextBtn.disabled = true;
+        
+        state.transcriptions.push({
+          id: Math.random().toString(36).substr(2, 9),
+          role: 'user',
+          text: text,
+          timestamp: Date.now()
+        });
+        updateTranscriptions();
+        el.textInput.value = '';
+        autoResize(el.textInput);
+        
+        state.transcriptions.push({
+          id: Math.random().toString(36).substr(2, 9),
+          role: 'agent',
+          text: '⏳ Traitement en cours...',
+          timestamp: Date.now(),
+          isTyping: true
+        });
+        updateTranscriptions();
+        
+        if (state.session && !state.isClosing) {
+          try {
+            state.session.sendRealtimeInput({ text: text });
+          } catch(e) {
+            state.transcriptions = state.transcriptions.filter(function(t) { return !t.isTyping; });
+            updateTranscriptions();
+            showToast('Erreur: ' + e.message, true);
+          }
+        } else {
+          await processTextQuery(text);
+        }
+        
+        setTimeout(function() {
+          el.sendTextBtn.classList.remove('sending');
+          el.sendTextBtn.disabled = false;
+        }, 500);
+      };
+
+      async function processTextQuery(query) {
+        state.transcriptions = state.transcriptions.filter(function(t) { return !t.isTyping; });
+        var response = processQuery(query);
+        state.transcriptions.push({
+          id: Math.random().toString(36).substr(2, 9),
+          role: 'agent',
+          text: response,
+          timestamp: Date.now()
+        });
+        updateTranscriptions();
+      }
+
+      function processQuery(query) {
+        var q = query.toLowerCase();
+        
+        var nameResults = state.equipmentDB.filter(function(eq) {
+          return eq.name.toLowerCase().includes(q);
+        });
+        if (nameResults.length > 0) {
+          var eq = nameResults[0];
+          return eq.name + ' est situé au ' + eq.location + ', service ' + eq.department + '. Numéro de série: ' + eq.serial + '. État: ' + (eq.status === 'operational' ? '✓ Opérationnel' : eq.status === 'warning' ? '⚠️ En alerte' : '❌ Hors service') + '.';
+        }
+        
+        var serialResults = state.equipmentDB.filter(function(eq) {
+          return eq.serial.toLowerCase().includes(q);
+        });
+        if (serialResults.length > 0) {
+          var eq = serialResults[0];
+          return 'Équipement trouvé: ' + eq.name + ' - Localisation: ' + eq.location + ' - État: ' + (eq.status === 'operational' ? '✓ Opérationnel' : eq.status === 'warning' ? '⚠️ En alerte' : '❌ Hors service') + '.';
+        }
+        
+        if (q.includes('alerte') || q.includes('warning')) {
+          var warnings = state.equipmentDB.filter(function(eq) { return eq.status === 'warning'; });
+          if (warnings.length > 0) {
+            var list = warnings.map(function(eq) { return eq.name + ' (' + eq.notes + ')'; }).join(', ');
+            return 'Équipements en alerte (' + warnings.length + '): ' + list + '.';
+          }
+          return 'Aucun équipement en alerte.';
+        }
+        
+        if (q.includes('hors service') || q.includes('critique')) {
+          var critical = state.equipmentDB.filter(function(eq) { return eq.status === 'critical'; });
+          if (critical.length > 0) {
+            var list = critical.map(function(eq) { return eq.name; }).join(', ');
+            return 'Équipements hors service (' + critical.length + '): ' + list + '.';
+          }
+          return 'Aucun équipement hors service.';
+        }
+        
+        if (q.includes('opérationnel') || q.includes('operational')) {
+          var ops = state.equipmentDB.filter(function(eq) { return eq.status === 'operational'; });
+          return "Nombre d'équipements opérationnels: " + ops.length + ' sur ' + state.equipmentDB.length + '.';
+        }
+        
+        if (q.includes('total') || q.includes('nombre')) {
+          return 'Total des équipements: ' + state.equipmentDB.length + '. Opérationnels: ' + state.equipmentDB.filter(function(eq) { return eq.status === 'operational'; }).length + '. En alerte: ' + state.equipmentDB.filter(function(eq) { return eq.status === 'warning'; }).length + '.';
+        }
+        
+        var locResults = state.equipmentDB.filter(function(eq) {
+          return eq.location.toLowerCase().includes(q) || (eq.department && eq.department.toLowerCase().includes(q));
+        });
+        if (locResults.length > 0) {
+          var list = locResults.map(function(eq) { return eq.name + ' [' + eq.status + ']'; }).join(', ');
+          return locResults.length + ' équipement(s) trouvé(s): ' + list + '.';
+        }
+        
+        return 'Je peux vous aider à trouver des équipements. Essayez: "Où est le monitor CARDIOSYS?", "Numéro de série du défibrillateur?", "Tous les équipements en alerte?" ou "État du bloc opératoire".';
+      }
+
+      // ─── CAMERA SWITCH ───
+      window.switchCamera = async function() {
+        if (!state.mediaStream) return;
+        
+        el.switchCameraBtn.classList.add('switching');
+        el.switchCameraBtn.disabled = true;
+        
+        var videoTrack = state.mediaStream.getVideoTracks()[0];
+        if (videoTrack) videoTrack.stop();
+        
+        state.currentFacingMode = state.currentFacingMode === 'environment' ? 'user' : 'environment';
+        
+        try {
+          var newStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: state.currentFacingMode, width: { ideal: 640 }, height: { ideal: 480 } },
+            audio: false
+          });
+          
+          state.mediaStream = newStream;
+          el.video.srcObject = newStream;
+          el.video.classList.toggle('mirrored', state.currentFacingMode === 'user');
+          
+          showToast('Caméra: ' + (state.currentFacingMode === 'environment' ? 'Arrière' : 'Avant'), false, true);
+        } catch(e) {
+          showToast('Erreur changement de caméra', true);
+          state.currentFacingMode = state.currentFacingMode === 'environment' ? 'user' : 'environment';
+        }
+        
+        setTimeout(function() {
+          el.switchCameraBtn.classList.remove('switching');
+          el.switchCameraBtn.disabled = false;
+        }, 500);
+      };
+
+      // ─── TABS ───
+      document.querySelectorAll('.tab-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+          document.querySelectorAll('.tab-content').forEach(function(c) { c.classList.remove('active'); });
+          btn.classList.add('active');
+          document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+          state.currentTab = btn.dataset.tab;
+          if (btn.dataset.tab === 'equipment') renderEquipment();
+        });
+      });
+
+      // ─── EQUIPMENT FUNCTIONS ───
+      window.renderEquipment = function() {
+        var grid = document.getElementById('equipmentGrid');
+        var search = document.getElementById('dbSearchInput').value.toLowerCase();
+        
+        var filtered = state.equipmentDB.filter(function(eq) {
+          if (!search) return true;
+          return eq.name.toLowerCase().includes(search) ||
+                 eq.serial.toLowerCase().includes(search) ||
+                 eq.location.toLowerCase().includes(search) ||
+                 (eq.department || '').toLowerCase().includes(search) ||
+                 (eq.brand || '').toLowerCase().includes(search);
+        });
+        
+        document.getElementById('eqCount').textContent = state.equipmentDB.length;
+        document.getElementById('eqOperational').textContent = state.equipmentDB.filter(function(e) { return e.status === 'operational'; }).length;
+        document.getElementById('eqWarning').textContent = state.equipmentDB.filter(function(e) { return e.status === 'warning'; }).length;
+        document.getElementById('eqCritical').textContent = state.equipmentDB.filter(function(e) { return e.status === 'critical'; }).length;
+        
+        var icons = { monitor: '📺', ecg: '❤️', ventilator: '🫁', defibrillator: '⚡', pump: '💉', infusion: '💧', anesthesia: '💨', radiology: '📡', laboratory: '🧪', sterilization: '🧫', other: '🏥' };
+        
+        var html = '';
+        filtered.forEach(function(eq) {
+          var iconClass = eq.type || 'other';
+          var statusLabel = eq.status === 'operational' ? '✓ Opérationnel' : eq.status === 'warning' ? '⚠️ Alerte' : '❌ Hors service';
+          
+          html += '<div class="equipment-card">' +
+            '<div class="eq-card-header">' +
+            '<div class="eq-card-icon ' + iconClass + '">' + (icons[eq.type] || '🏥') + '</div>' +
+            '<div class="eq-card-info">' +
+            '<div class="eq-card-name">' + eq.name + '</div>' +
+            '<div class="eq-card-serial">📋 ' + eq.serial + '</div>' +
+            '</div>' +
+            '<span class="eq-card-status ' + eq.status + '">' + statusLabel + '</span>' +
+            '</div>' +
+            '<div class="eq-card-details">' +
+            '<div class="eq-card-detail"><span class="eq-card-detail-icon">📍</span> ' + eq.location + '</div>' +
+            '<div class="eq-card-detail"><span class="eq-card-detail-icon">🏢</span> ' + (eq.department || 'Non spécifié') + '</div>' +
+            (eq.brand ? '<div class="eq-card-detail"><span class="eq-card-detail-icon">🏭</span> ' + eq.brand + ' ' + (eq.model || '') + '</div>' : '') +
+            (eq.notes ? '<div class="eq-card-detail"><span class="eq-card-detail-icon">📝</span> ' + eq.notes + '</div>' : '') +
+            '</div>' +
+            '<div class="eq-card-actions">' +
+            '<button class="eq-action-btn" onclick="editEquipment(\'' + eq.id + '\')"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>Modifier</button>' +
+            '<button class="eq-action-btn danger" onclick="deleteEquipment(\'' + eq.id + '\')"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>Supprimer</button>' +
+            '</div></div>';
+        });
+        
+        grid.innerHTML = html || '<p style="color: var(--text-dim); text-align: center; padding: 2rem;">Aucun équipement trouvé</p>';
+      };
+
+      window.openModal = function(id) { document.getElementById(id).classList.add('show'); };
+      window.closeModal = function(id) { document.getElementById(id).classList.remove('show'); };
+
+      window.addEquipment = function() {
+        var name = document.getElementById('eqName').value.trim();
+        var serial = document.getElementById('eqSerial').value.trim();
+        var location = document.getElementById('eqLocation').value.trim();
+        
+        if (!name || !serial || !location) {
+          showToast('Veuillez remplir les champs obligatoires', true);
+          return;
+        }
+        
+        var newEq = {
+          id: Date.now().toString(),
+          name: name,
+          type: document.getElementById('eqType').value,
+          serial: serial,
+          location: location,
+          department: document.getElementById('eqDepartment').value.trim(),
+          brand: document.getElementById('eqBrand').value.trim(),
+          model: document.getElementById('eqModel').value.trim(),
+          status: document.getElementById('eqStatus').value,
+          acquisitionDate: document.getElementById('eqAcquisitionDate').value,
+          notes: document.getElementById('eqNotes').value.trim()
+        };
+        
+        state.equipmentDB.push(newEq);
+        localStorage.setItem('med_equipment_db', JSON.stringify(state.equipmentDB));
+        closeModal('newEquipmentModal');
+        renderEquipment();
+        showToast('Équipement ajouté: ' + name, false, true);
+        
+        ['eqName', 'eqSerial', 'eqLocation', 'eqDepartment', 'eqBrand', 'eqModel', 'eqNotes'].forEach(function(id) {
+          document.getElementById(id).value = '';
+        });
+        document.getElementById('eqAcquisitionDate').value = '';
+      };
+
+      window.editEquipment = function(id) {
+        var eq = state.equipmentDB.find(function(e) { return e.id === id; });
+        if (eq) {
+          document.getElementById('editEqId').value = eq.id;
+          document.getElementById('editEqName').value = eq.name;
+          document.getElementById('editEqSerial').value = eq.serial;
+          document.getElementById('editEqLocation').value = eq.location;
+          document.getElementById('editEqDepartment').value = eq.department || '';
+          document.getElementById('editEqStatus').value = eq.status;
+          document.getElementById('editEqNotes').value = eq.notes || '';
+          openModal('editEquipmentModal');
+        }
+      };
+
+      window.saveEquipmentEdit = function() {
+        var id = document.getElementById('editEqId').value;
+        var eq = state.equipmentDB.find(function(e) { return e.id === id; });
+        if (eq) {
+          eq.name = document.getElementById('editEqName').value.trim();
+          eq.serial = document.getElementById('editEqSerial').value.trim();
+          eq.location = document.getElementById('editEqLocation').value.trim();
+          eq.department = document.getElementById('editEqDepartment').value.trim();
+          eq.status = document.getElementById('editEqStatus').value;
+          eq.notes = document.getElementById('editEqNotes').value.trim();
+          localStorage.setItem('med_equipment_db', JSON.stringify(state.equipmentDB));
+          closeModal('editEquipmentModal');
+          renderEquipment();
+          showToast('Équipement modifié: ' + eq.name, false, true);
+        }
+      };
+
+      window.deleteEquipment = function(id) {
+        if (confirm('Êtes-vous sûr de vouloir supprimer cet équipement?')) {
+          state.equipmentDB = state.equipmentDB.filter(function(e) { return e.id !== id; });
+          localStorage.setItem('med_equipment_db', JSON.stringify(state.equipmentDB));
+          renderEquipment();
+          showToast('Équipement supprimé', false, true);
+        }
+      };
+
+      // ─── TOAST ───
+      let toastTimeout;
+      function showToast(msg, isError, isSuccess) {
+        clearTimeout(toastTimeout);
+        el.toast.textContent = msg;
+        el.toast.className = 'toast' + (isError ? ' error' : '') + (isSuccess ? ' success' : '');
+        requestAnimationFrame(function() { el.toast.classList.add('show'); });
+        toastTimeout = setTimeout(function() { el.toast.classList.remove('show'); }, 4000);
+      }
+
+      function showLoading(msg) {
+        el.loadingText.textContent = msg || 'Chargement...';
+        el.loadingOverlay.classList.add('show');
+      }
+      function hideLoading() {
+        el.loadingOverlay.classList.remove('show');
+      }
+
+      // ─── SESSION MANAGEMENT ───
+      window.saveSession = function() {
+        if (!state.transcriptions.length) { showToast('Aucune conversation à sauvegarder', true); return; }
+        var session = { id: Date.now().toString(), date: new Date().toISOString(), transcriptions: state.transcriptions.slice() };
+        state.savedSessions.push(session);
+        localStorage.setItem('med_sessions', JSON.stringify(state.savedSessions));
+        showToast('Session sauvegardée', false, true);
+      };
+
+      window.exportSession = function() {
+        if (!state.transcriptions.length) { showToast('Aucune conversation à exporter', true); return; }
+        var lines = ['=== Maintenance Médicale PRO ===', 'Date: ' + new Date().toLocaleString('fr-FR'), ''];
+        state.transcriptions.forEach(function(e) {
+          lines.push((e.role === 'user' ? '👤 Vous' : '🔧 Assistant') + ':');
+          lines.push(e.text);
+          lines.push('');
+        });
+        var blob = new Blob([lines.join('\n')], { type: 'text/plain' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'maintenance_' + new Date().toISOString().split('T')[0] + '.txt';
+        a.click();
+        showToast('Session exportée', false, true);
+      };
+
+      window.copyAllConversation = function() {
+        if (!state.transcriptions.length) { showToast('Aucune conversation', true); return; }
+        var text = state.transcriptions.map(function(e) { return (e.role === 'user' ? 'Vous' : 'Assistant') + ': ' + e.text; }).join('\n\n');
+        if (navigator.clipboard) navigator.clipboard.writeText(text);
+        showToast('Conversation copiée', false, true);
+      };
+
+      window.deleteAllConversation = function() {
+        if (!state.transcriptions.length) { showToast('Aucune conversation', true); return; }
+        state.transcriptions = [];
+        state.currentInputTranscription = '';
+        state.currentOutputTranscription = '';
+        updateTranscriptions();
+        showToast('Conversation supprimée', false, true);
+      };
+
+      // ─── AUDIO HELPERS ───
+      function encode(bytes) {
+        var b = '';
+        for (var i = 0; i < bytes.byteLength; i++) b += String.fromCharCode(bytes[i]);
+        return btoa(b);
+      }
+      function decode(b64) {
+        var s = atob(b64), b = new Uint8Array(s.length);
+        for (var i = 0; i < s.length; i++) b[i] = s.charCodeAt(i);
+        return b;
+      }
+      function decodeAudioData(data, ctx, sr, ch) {
+        return new Promise(function(resolve) {
+          var d = new Int16Array(data.buffer);
+          var fc = d.length / ch;
+          var buf = ctx.createBuffer(ch, fc, sr);
+          for (var c = 0; c < ch; c++) {
+            var cd = buf.getChannelData(c);
+            for (var i = 0; i < fc; i++) cd[i] = d[i * ch + c] / 32768.0;
+          }
+          resolve(buf);
+        });
+      }
+      function createPcmBlob(data) {
+        var i16 = new Int16Array(data.length);
+        for (var i = 0; i < data.length; i++) i16[i] = Math.max(-1, Math.min(1, data[i])) * 32767;
+        return { data: encode(new Uint8Array(i16.buffer)), mimeType: 'audio/pcm;rate=16000' };
+      }
+      function blobToBase64(blob) {
+        return new Promise(function(resolve, reject) {
+          var r = new FileReader();
+          r.onloadend = function() { resolve(r.result.split(',')[1]); };
+          r.onerror = reject;
+          r.readAsDataURL(blob);
+        });
+      }
+
+      // ─── STATUS ───
+      function updateStatus(s) {
+        state.status = s;
+        el.statusText.textContent = s;
+        el.statusDot.classList.toggle('active', s !== 'IDLE');
+        el.statusMessage.className = 'status-message ' + s.toLowerCase();
+        el.statusMessage.textContent = { IDLE: '', CONNECTING: 'Connexion...', LISTENING: 'En écoute...', SPEAKING: "L'assistant parle...", ERROR: 'Erreur' }[s] || '';
+        el.videoContainer.classList.toggle('active', s !== 'IDLE');
+        el.videoOverlay.style.display = s === 'IDLE' ? 'flex' : 'none';
+        el.visualizerCore.className = 'visualizer-core' + (s === 'SPEAKING' ? ' speaking' : s === 'LISTENING' ? ' listening' : '');
+        el.switchCameraBtn.disabled = s === 'IDLE' || s === 'ERROR';
+        el.sendTextBtn.disabled = !state.apiKey;
+      }
+
+      // ─── TOOLS DISPLAY ───
+      function updateTools() {
+        var h = '';
+        state.equipmentDB.slice(0, 5).forEach(function(eq) {
+          h += '<div class="tool-card sensor"><span>🏥</span><span>' + eq.name.substring(0, 20) + '</span></div>';
+        });
+        el.toolsDisplay.innerHTML = h;
+      }
+
+      // ─── TRANSCRIPTIONS ───
+      function updateTranscriptions() {
+        var msgs = el.transcriptionMessages;
+        if (!state.transcriptions.length) {
+          msgs.innerHTML = '<div class="transcription-empty">La transcription apparaîtra ici...<br><br><strong>💡 L\'assistant connaît maintenant tous vos équipements!</strong><br>Demandez par exemple:<br>• "Où est le monitor CARDIOSYS?"<br>• "Quel est le numéro de série du défibrillateur?"<br>• "État de l\'ECG Schiller?"<br>• "Tous les équipements du bloc opératoire"</div>';
+          return;
+        }
+        var html = '';
+        state.transcriptions.forEach(function(e) {
+          if (e.isTyping) {
+            html += '<div class="transcription-entry agent typing">' +
+              '<div class="transcription-bubble" style="background: linear-gradient(135deg, #78350f, #92400e);">' +
+              '<span class="typing-dots">⏳ Traitement en cours<span class="dot">.</span><span class="dot">.</span><span class="dot">.</span></span>' +
+              '</div></div>';
+          } else {
+            html += '<div class="transcription-entry ' + e.role + '">' +
+              '<div class="transcription-label">' + (e.role === 'user' ? 'Vous' : 'Assistant') + '</div>' +
+              '<div class="transcription-bubble">' + e.text + '</div></div>';
+          }
+        });
+        msgs.innerHTML = html;
+        msgs.scrollTop = msgs.scrollHeight;
+      }
+
+      // ─── EQUIPMENT FUNCTIONS FOR AI ───
+      function handleFunctionCall(fc) {
+        if (fc.name === 'listMedicalEquipment') {
+          return { status: 'success', count: state.equipmentDB.length, equipment: state.equipmentDB };
+        }
+        if (fc.name === 'searchEquipment') {
+          var query = (fc.args.query || '').toLowerCase();
+          var results = state.equipmentDB.filter(function(eq) {
+            return eq.name.toLowerCase().includes(query) || eq.serial.toLowerCase().includes(query) || eq.location.toLowerCase().includes(query);
+          });
+          return { status: 'success', query: query, count: results.length, results: results };
+        }
+        if (fc.name === 'getEquipmentDetails') {
+          var identifier = (fc.args.identifier || '').toLowerCase();
+          var eq = state.equipmentDB.find(function(e) { return e.name.toLowerCase().includes(identifier) || e.serial.toLowerCase() === identifier; });
+          if (eq) return { status: 'success', equipment: eq };
+          return { status: 'error', message: 'Équipement non trouvé: ' + identifier };
+        }
+        if (fc.name === 'getEquipmentByLocation') {
+          var location = (fc.args.location || '').toLowerCase();
+          var results = state.equipmentDB.filter(function(eq) { return eq.location.toLowerCase().includes(location); });
+          return { status: 'success', location: location, count: results.length, equipment: results };
+        }
+        if (fc.name === 'getEquipmentByStatus') {
+          var results = state.equipmentDB.filter(function(eq) { return eq.status === fc.args.status; });
+          return { status: 'success', status: fc.args.status, count: results.length, equipment: results };
+        }
+        if (fc.name === 'updateEquipmentStatus') {
+          var eq = state.equipmentDB.find(function(e) { return e.id === fc.args.id; });
+          if (eq) {
+            eq.status = fc.args.status;
+            localStorage.setItem('med_equipment_db', JSON.stringify(state.equipmentDB));
+            return { status: 'success', message: eq.name + ' - Statut mis à jour: ' + fc.args.status };
+          }
+          return { status: 'error', message: 'Équipement non trouvé' };
+        }
+        if (fc.name === 'runElectricalSafetyTest') {
+          var report = '=== RAPPORT TEST SÉCURITÉ ÉLECTRIQUE ===\n';
+          report += 'Équipement: ' + (fc.args.equipment || 'Non spécifié') + '\n';
+          report += 'Date: ' + new Date().toLocaleString('fr-FR') + '\n\n';
+          report += '1. INSPECTION VISUELLE [ ]\n';
+          report += '2. RÉSISTANCE TERRE ≤ 0.2Ω | Résultat: _____\n';
+          report += '3. RÉSISTANCE ISOLEMENT ≥ 2MΩ | Résultat: _____\n';
+          report += '4. COURANTS FUITE < 0.5mA | Résultat: _____\n\n';
+          report += 'CONCLUSION: PASS / FAIL\n';
+          return { status: 'success', report: report };
+        }
+        if (fc.name === 'createMaintenanceProcedure') {
+          var doc = '=== PROCÉDURE MAINTENANCE ===\n';
+          doc += 'Équipement: ' + (fc.args.equipment || 'Non spécifié') + '\n';
+          doc += 'Procédure: ' + (fc.args.name || 'Sans nom') + '\n';
+          doc += 'Date: ' + new Date().toLocaleString('fr-FR') + '\n\n';
+          doc += '□ Vérifier disponibilité pièces\n';
+          doc += '□ Préparer outillage\n';
+          doc += '□ Test électrique IEC 62353\n';
+          doc += '□ Inspection visuelle\n';
+          doc += '□ Tests fonctionnels\n';
+          doc += '□ Calibration\n';
+          doc += '□ Nettoyage et désinfection\n';
+          doc += '□ Documentation GMAO\n';
+          return { status: 'success', procedure: doc };
+        }
+        if (fc.name === 'createIncidentReport') {
+          var report = '=== FICHE INCIDENT BIOMÉDICAL ===\n';
+          report += 'Date: ' + new Date().toLocaleString('fr-FR') + '\n';
+          report += 'Type: ' + (fc.args.incidentType || 'Non classé') + '\n';
+          report += 'Sévérité: ' + (fc.args.severity || 'Moyenne') + '\n';
+          report += 'Équipement: ' + (fc.args.equipment || 'Non spécifié') + '\n\n';
+          report += 'DESCRIPTION:\n\n';
+          report += 'ACTIONS:\n□ Équipement hors service\n□ Signalement sécurité\n';
+          return { status: 'success', incident: report };
+        }
+        return { error: 'Fonction inconnue: ' + fc.name };
+      }
+
+      function buildEquipmentContext() {
+        var context = 'BASE COMPLÈTE DES ÉQUIPEMENTS BIOMÉDICAUX:\n\n';
+        state.equipmentDB.forEach(function(eq, i) {
+          context += (i + 1) + '. ' + eq.name + '\n';
+          context += '   N° Série: ' + eq.serial + '\n';
+          context += '   Localisation: ' + eq.location + '\n';
+          context += '   Service: ' + (eq.department || 'Non spécifié') + '\n';
+          context += '   Marque: ' + (eq.brand || 'Non spécifiée') + ' ' + (eq.model || '') + '\n';
+          context += '   Type: ' + eq.type + '\n';
+          context += '   État: ' + (eq.status === 'operational' ? '✓ Opérationnel' : eq.status === 'warning' ? '⚠️ Alerte' : '❌ Hors service') + '\n';
+          if (eq.notes) context += '   Notes: ' + eq.notes + '\n';
+          context += '\n';
+        });
+        context += '\nRÉSUMÉ STATISTIQUES:\n';
+        context += '- Total équipements: ' + state.equipmentDB.length + '\n';
+        context += '- Opérationnels: ' + state.equipmentDB.filter(function(e) { return e.status === 'operational'; }).length + '\n';
+        context += '- En alerte: ' + state.equipmentDB.filter(function(e) { return e.status === 'warning'; }).length + '\n';
+        context += '- Hors service: ' + state.equipmentDB.filter(function(e) { return e.status === 'critical'; }).length + '\n';
+        return context;
+      }
+
+      function loadGenAI(apiKey) {
+        return new Promise(function(resolve, reject) {
+          if (state.genAI) { resolve(state.genAI); return; }
+          showLoading('Chargement du moteur IA...');
+          var script = document.createElement('script');
+          script.type = 'module';
+          script.textContent = 'try { const { GoogleGenAI } = await import("https://esm.sh/@google/genai@1.34.0"); window.__GoogleGenAI = GoogleGenAI; window.__genAILoaded = true; } catch(e) { window.__genAIError = e.message; window.__genAILoaded = false; }';
+          document.head.appendChild(script);
+          var attempts = 0;
+          var checkInterval = setInterval(function() {
+            attempts++;
+            if (window.__genAILoaded === true) {
+              clearInterval(checkInterval);
+              try { state.genAI = new window.__GoogleGenAI({ apiKey: apiKey }); hideLoading(); resolve(state.genAI); }
+              catch(e) { hideLoading(); reject(new Error('Erreur initialisation AI')); }
+            } else if (window.__genAILoaded === false) {
+              clearInterval(checkInterval);
+              hideLoading();
+              reject(new Error('Impossible de charger le moteur IA'));
+            } else if (attempts >= 100) {
+              clearInterval(checkInterval);
+              hideLoading();
+              reject(new Error('Timeout chargement IA'));
+            }
+          }, 100);
+        });
+      }
+
+      async function startSession() {
+        if (!state.apiKey) { el.apiKeyPrompt.classList.add('show'); return; }
+        el.controlBtn.disabled = true;
+        try {
+          updateStatus('CONNECTING');
+          showLoading('Initialisation...');
+          var ai;
+          try { ai = await loadGenAI(state.apiKey); }
+          catch(e) { hideLoading(); updateStatus('ERROR'); showToast(e.message, true); el.controlBtn.disabled = false; return; }
+          showLoading('Accès caméra/micro...');
+          try {
+            state.mediaStream = await navigator.mediaDevices.getUserMedia({
+              audio: true,
+              video: { facingMode: state.currentFacingMode, width: { ideal: 640 }, height: { ideal: 480 } }
+            });
+          }
+          catch(mediaErr) { hideLoading(); updateStatus('ERROR'); showToast('Erreur média: caméra/micro inaccessible', true); el.controlBtn.disabled = false; return; }
+          el.video.srcObject = state.mediaStream;
+          el.video.classList.toggle('mirrored', state.currentFacingMode === 'user');
+          try { state.audioContextIn = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 16000 }); state.audioContextOut = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 24000 }); }
+          catch(audioErr) { hideLoading(); updateStatus('ERROR'); showToast('Erreur audio', true); if (state.mediaStream) state.mediaStream.getTracks().forEach(function(t) { t.stop(); }); state.mediaStream = null; el.controlBtn.disabled = false; return; }
+          state.nextStartTime = 0;
+          state.isClosing = false;
+          showLoading('Connexion au modèle...');
+          try {
+            state.session = await ai.live.connect({
+              model: 'gemini-2.5-flash-native-audio-preview-09-2025',
+              callbacks: {
+                onopen: function() {
+                  hideLoading();
+                  updateStatus('LISTENING');
+                  try {
+                    var src = state.audioContextIn.createMediaStreamSource(state.mediaStream);
+                    var sp = state.audioContextIn.createScriptProcessor(4096, 1, 1);
+                    sp.onaudioprocess = function(e) { if (state.session && !state.isClosing) try { state.session.sendRealtimeInput({ media: createPcmBlob(e.inputBuffer.getChannelData(0)) }); } catch(sendErr) {} };
+                    src.connect(sp);
+                    sp.connect(state.audioContextIn.destination);
+                  } catch(audioSetupErr) { console.warn('Audio setup warning'); }
+                  state.frameInterval = setInterval(function() {
+                    if (!state.session || state.isClosing) return;
+                    try {
+                      if (el.video.readyState >= 2) {
+                        var ctx = el.canvas.getContext('2d');
+                        el.canvas.width = el.video.videoWidth || 640;
+                        el.canvas.height = el.video.videoHeight || 480;
+                        ctx.drawImage(el.video, 0, 0);
+                        el.canvas.toBlob(function(blob) {
+                          if (blob && state.session && !state.isClosing) blobToBase64(blob).then(function(b64) { try { state.session.sendRealtimeInput({ media: { data: b64, mimeType: 'image/jpeg' } }); } catch(e) {} }).catch(function() {}); }, 'image/jpeg', 0.5);
+                      }
+                    } catch(frameErr) {}
+                  }, 1200);
+                },
+                onmessage: async function(msg) {
+                  if (state.isClosing) return;
+                  try {
+                    if (msg.toolCall && msg.toolCall.functionCalls) {
+                      for (var i = 0; i < msg.toolCall.functionCalls.length; i++) {
+                        var fc = msg.toolCall.functionCalls[i];
+                        var r = handleFunctionCall(fc);
+                        try { state.session.sendToolResponse({ functionResponses: { id: fc.id, name: fc.name, response: { result: r } } }); } catch(e) {}
+                      }
+                    }
+                    if (msg.serverContent && msg.serverContent.outputTranscription) state.currentOutputTranscription += msg.serverContent.outputTranscription.text;
+                    if (msg.serverContent && msg.serverContent.inputTranscription) state.currentInputTranscription += msg.serverContent.inputTranscription.text;
+                    if (msg.serverContent && msg.serverContent.turnComplete) {
+                      var u = state.currentInputTranscription.trim();
+                      var a = state.currentOutputTranscription.trim();
+                      if (u) state.transcriptions.push({ id: Math.random().toString(36).substr(2, 9), role: 'user', text: u, timestamp: Date.now() });
+                      if (a) state.transcriptions.push({ id: Math.random().toString(36).substr(2, 9), role: 'agent', text: a, timestamp: Date.now() });
+                      updateTranscriptions();
+                      state.currentInputTranscription = '';
+                      state.currentOutputTranscription = '';
+                      updateStatus('LISTENING');
+                    }
+                    if (msg.serverContent && msg.serverContent.modelTurn && msg.serverContent.modelTurn.parts) {
+                      var part = msg.serverContent.modelTurn.parts[0];
+                      if (part && part.inlineData && part.inlineData.data) {
+                        updateStatus('SPEAKING');
+                        var audioCtx = state.audioContextOut;
+                        if (audioCtx && audioCtx.state !== 'closed') {
+                          state.nextStartTime = Math.max(state.nextStartTime, audioCtx.currentTime);
+                          try {
+                            var buf = await decodeAudioData(decode(part.inlineData.data), audioCtx, 24000, 1);
+                            var s = audioCtx.createBufferSource();
+                            s.buffer = buf;
+                            s.connect(audioCtx.destination);
+                            s.addEventListener('ended', function() { state.activeSources.delete(s); });
+                            s.start(state.nextStartTime);
+                            state.nextStartTime += buf.duration;
+                            state.activeSources.add(s);
+                          } catch(audioPlayErr) {}
+                        }
+                      }
+                    }
+                    if (msg.serverContent && msg.serverContent.interrupted) {
+                      state.activeSources.forEach(function(s) { try { s.stop(); } catch(e) {} });
+                      state.activeSources.clear();
+                      state.nextStartTime = 0;
+                      updateStatus('LISTENING');
+                    }
+                  } catch(msgErr) { console.warn('Message handling error'); }
+                },
+                onerror: function(e) { console.error('Session error'); if (!state.isClosing) { updateStatus('ERROR'); showToast('Erreur de session', true); stopSession(); } },
+                onclose: function() { if (!state.isClosing) stopSession(); }
+              },
+              config: {
+                responseModalities: ['AUDIO'],
+                speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Kore' } } },
+                systemInstruction: 'Tu es l\'Assistant Maintenance Médicale PRO, un expert en maintenance biomédicale pour un hôpital français.\n\n' + buildEquipmentContext() + '\n\nRÈGLES TRÈS IMPORTANTES:\n1. Tu DOIS répondre aux questions sur les équipements en utilisant EXACTEMENT les données de la base ci-dessus.\n2. Quand on te demande un équipement spécifique, donne TOUJOURS: le numéro de série EXACT, la localisation EXACTE (bloc, salle), le service/département, et l\'état actuel.\n3. Exemple de réponse: "Le monitor CARDIOSYS CS-300 est situé au Bloc opératoire - Salle 1, service Chirurgie. Numéro de série: SN-CARD-2023-001234. État actuel: ✓ Opérationnel."\n4. Tu peux ajouter/modifier/supprimer des équipements via les fonctions disponibles.\n5. Réponds toujours en français de manière claire et professionnelle.\n6. Pour les procédures de maintenance, donne des check-lists détaillées avec des valeurs numériques (ex: résistance terre ≤ 0.2Ω).',
+                tools: [{ functionDeclarations: [
+                  { name: 'listMedicalEquipment', description: 'Liste tous les équipements avec détails complets', parameters: { type: 'OBJECT', properties: {}, required: [] } },
+                  { name: 'searchEquipment', description: 'Rechercher équipements par nom, type, localisation, numéro de série', parameters: { type: 'OBJECT', properties: { query: { type: 'STRING', description: 'Terme de recherche' } }, required: ['query'] } },
+                  { name: 'getEquipmentDetails', description: 'Obtenir détails complets d\'un équipement par nom ou numéro de série', parameters: { type: 'OBJECT', properties: { identifier: { type: 'STRING', description: 'Nom ou numéro de série' } }, required: ['identifier'] } },
+                  { name: 'getEquipmentByLocation', description: 'Lister tous les équipements d\'un bloc, salle ou service', parameters: { type: 'OBJECT', properties: { location: { type: 'STRING', description: 'Localisation' } }, required: ['location'] } },
+                  { name: 'getEquipmentByStatus', description: 'Lister équipements par état', parameters: { type: 'OBJECT', properties: { status: { type: 'STRING', description: 'Statut: operational, warning, critical' } }, required: ['status'] } },
+                  { name: 'updateEquipmentStatus', description: 'Mettre à jour l\'état d\'un équipement', parameters: { type: 'OBJECT', properties: { id: { type: 'STRING' }, status: { type: 'STRING', description: 'Nouveau statut' } }, required: ['id', 'status'] } },
+                  { name: 'runElectricalSafetyTest', description: 'Générer rapport test sécurité IEC 62353', parameters: { type: 'OBJECT', properties: { equipment: { type: 'STRING' }, protectionClass: { type: 'STRING' }, method: { type: 'STRING' } }, required: ['equipment'] } },
+                  { name: 'createMaintenanceProcedure', description: 'Créer fiche procédure maintenance détaillée', parameters: { type: 'OBJECT', properties: { name: { type: 'STRING' }, equipment: { type: 'STRING' } }, required: ['name', 'equipment'] } },
+                  { name: 'createIncidentReport', description: 'Créer fiche signalement incident biomédical', parameters: { type: 'OBJECT', properties: { incidentType: { type: 'STRING' }, severity: { type: 'STRING' }, equipment: { type: 'STRING' } }, required: ['incidentType', 'equipment'] } }
+                ]}],
+                inputAudioTranscription: {},
+                outputAudioTranscription: {}
+              }
+            });
+          } catch(sessionErr) {
+            hideLoading();
+            updateStatus('ERROR');
+            showToast('Erreur connexion Gemini', true);
+            if (state.mediaStream) state.mediaStream.getTracks().forEach(function(t) { t.stop(); });
+            state.mediaStream = null;
+            if (state.audioContextIn) { try { state.audioContextIn.close(); } catch(e) {} state.audioContextIn = null; }
+            if (state.audioContextOut) { try { state.audioContextOut.close(); } catch(e) {} state.audioContextOut = null; }
+            el.controlBtn.disabled = false;
+            return;
+          }
+          hideLoading();
+          el.controlBtn.disabled = false;
+        } catch(err) {
+          hideLoading();
+          console.error('Start session error');
+          updateStatus('ERROR');
+          showToast('Erreur: ' + err.message, true);
+          el.controlBtn.disabled = false;
+        }
+      }
+
+      async function stopSession() {
+        if (state.isClosing) return;
+        state.isClosing = true;
+        if (state.frameInterval) { clearInterval(state.frameInterval); state.frameInterval = null; }
+        try { if (state.session) state.session.close(); } catch(e) {}
+        state.session = null;
+        if (state.mediaStream) { state.mediaStream.getTracks().forEach(function(t) { try { t.stop(); } catch(e) {} }); state.mediaStream = null; }
+        if (state.audioContextIn && state.audioContextIn.state !== 'closed') try { await state.audioContextIn.close(); } catch(e) {}
+        state.audioContextIn = null;
+        if (state.audioContextOut && state.audioContextOut.state !== 'closed') try { await state.audioContextOut.close(); } catch(e) {}
+        state.audioContextOut = null;
+        state.activeSources.forEach(function(s) { try { s.stop(); } catch(e) {} });
+        state.activeSources.clear();
+        state.isClosing = false;
+        updateStatus('IDLE');
+      }
+
+      el.controlBtn.addEventListener('click', async function() {
+        if (el.controlBtn.disabled) return;
+        if (state.status === 'IDLE' || state.status === 'ERROR') {
+          await startSession();
+          if (state.status !== 'ERROR' && state.status !== 'IDLE') {
+            el.controlBtn.className = 'control-btn stop';
+            el.btnText.textContent = 'Arrêter';
+            el.controlBtn.querySelector('svg').outerHTML = '<svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8 7a1 1 0 00-1 1v4a1 1 0 001 1h4a1 1 0 001-1V8a1 1 0 00-1-1H8z" clip-rule="evenodd" /></svg>';
+          }
+        } else {
+          el.controlBtn.disabled = true;
+          await stopSession();
+          el.controlBtn.disabled = false;
+          el.controlBtn.className = 'control-btn start';
+          el.btnText.textContent = 'Démarrer';
+          el.controlBtn.querySelector('svg').outerHTML = '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>';
+        }
+      });
+
+      el.saveApiKeyBtn.addEventListener('click', function() {
+        var k = el.apiKeyInput.value.trim();
+        if (k) {
+          state.apiKey = k;
+          localStorage.setItem('gemini_med_api_key', k);
+          el.apiKeyPrompt.classList.remove('show');
+          el.sendTextBtn.disabled = false;
+          startSession();
+        } else {
+          showToast('Veuillez entrer une clé API', true);
+        }
+      });
+      el.apiKeyInput.addEventListener('keydown', function(e) { if (e.key === 'Enter') el.saveApiKeyBtn.click(); });
+
+      el.textInput.addEventListener('input', function() {
+        el.sendTextBtn.disabled = !this.value.trim() || !state.apiKey;
+      });
+
+      // ─── INIT ───
+      updateStatus('IDLE');
+      updateTools();
+      renderEquipment();
+    })();
+  </script>
+</body>
+</html>
